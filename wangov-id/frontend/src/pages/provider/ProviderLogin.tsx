@@ -27,6 +27,20 @@ const ProviderLogin: React.FC = () => {
     };
     
     fetchProviderDetails();
+
+    // Ensure we are on the correct dev port for the provider portal (3003)
+    // This avoids generating an invalid redirect_uri like *.localhost:3004/auth/callback
+    try {
+      if (window.location.hostname.endsWith('.localhost')) {
+        const current = new URL(window.location.href);
+        if (current.port !== '3003') {
+          current.port = '3003';
+          window.location.replace(current.toString());
+        }
+      }
+    } catch (e) {
+      // no-op
+    }
   }, []);
   
   const handleLogin = async (e: React.FormEvent) => {
